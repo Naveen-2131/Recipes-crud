@@ -1,0 +1,381 @@
+{
+    "info": {
+        "name": "Recipe CRUD API",
+        "description": "Complete CRUD API for managing recipes with Node.js, Express.js, and Mongoose",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+        "_exporter_id": "12345678"
+    },
+    "item": [
+        {
+            "name": "Create Recipe",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"name\": \"Chocolate Chip Cookies\",\n  \"ingredients\": [\n    \"2 cups all-purpose flour\",\n    \"1 cup butter, softened\",\n    \"1 cup granulated sugar\",\n    \"2 large eggs\",\n    \"2 cups chocolate chips\",\n    \"1 tsp vanilla extract\",\n    \"1 tsp baking soda\",\n    \"1/2 tsp salt\"\n  ],\n  \"instructions\": \"Preheat oven to 350°F (175°C). Cream together butter and sugar. Beat in eggs and vanilla. Combine flour, baking soda, and salt; stir into creamed mixture. Mix in chocolate chips. Drop rounded tablespoons onto ungreased cookie sheets. Bake for 10-12 minutes or until golden brown.\",\n  \"prepTime\": 15,\n  \"cookTime\": 12,\n  \"servings\": 24,\n  \"category\": \"dessert\",\n  \"difficulty\": \"easy\",\n  \"imageUrl\": \"https://example.com/chocolate-chip-cookies.jpg\"\n}"
+                },
+                "url": {
+                    "raw": "{{base_url}}/api/recipes",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "api",
+                        "recipes"
+                    ]
+                },
+                "description": "Create a new recipe with all required and optional fields."
+            },
+            "response": [
+                {
+                    "name": "Success Response",
+                    "originalRequest": {
+                        "method": "POST",
+                        "header": [],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"name\": \"Chocolate Chip Cookies\",\n  \"ingredients\": [...],\n  \"instructions\": \"...\",\n  \"prepTime\": 15,\n  \"cookTime\": 12,\n  \"servings\": 24,\n  \"category\": \"dessert\",\n  \"difficulty\": \"easy\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/recipes",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "recipes"
+                            ]
+                        }
+                    },
+                    "status": "Created",
+                    "code": 201,
+                    "_postman_previewlanguage": "json",
+                    "header": [],
+                    "body": "{\n  \"success\": true,\n  \"message\": \"Recipe created successfully\",\n  \"data\": {\n    \"_id\": \"6571234567890abcdef12345\",\n    \"name\": \"Chocolate Chip Cookies\",\n    \"ingredients\": [...],\n    \"instructions\": \"...\",\n    \"prepTime\": 15,\n    \"cookTime\": 12,\n    \"servings\": 24,\n    \"category\": \"dessert\",\n    \"difficulty\": \"easy\",\n    \"createdAt\": \"2024-12-05T06:30:00.000Z\",\n    \"updatedAt\": \"2024-12-05T06:30:00.000Z\"\n  }\n}"
+                }
+            ]
+        },
+        {
+            "name": "Get All Recipes",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "{{base_url}}/api/recipes",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "api",
+                        "recipes"
+                    ]
+                },
+                "description": "Retrieve all recipes from the database. Returns an array of recipe objects."
+            },
+            "response": [
+                {
+                    "name": "Success Response",
+                    "originalRequest": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/api/recipes",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "recipes"
+                            ]
+                        }
+                    },
+                    "status": "OK",
+                    "code": 200,
+                    "_postman_previewlanguage": "json",
+                    "header": [],
+                    "body": "{\n  \"success\": true,\n  \"count\": 5,\n  \"data\": [\n    {\n      \"_id\": \"6571234567890abcdef12345\",\n      \"name\": \"Chocolate Chip Cookies\",\n      \"category\": \"dessert\",\n      \"difficulty\": \"easy\",\n      \"servings\": 24,\n      \"prepTime\": 15,\n      \"cookTime\": 12\n    },\n    {...}\n  ]\n}"
+                }
+            ]
+        },
+        {
+            "name": "Get All Recipes - Filter by Category",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "{{base_url}}/api/recipes?category=dessert",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "api",
+                        "recipes"
+                    ],
+                    "query": [
+                        {
+                            "key": "category",
+                            "value": "dessert",
+                            "description": "Filter by category (appetizer, main course, dessert, etc.)"
+                        }
+                    ]
+                },
+                "description": "Get all recipes filtered by category."
+            },
+            "response": []
+        },
+        {
+            "name": "Get All Recipes - Filter by Difficulty",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "{{base_url}}/api/recipes?difficulty=easy",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "api",
+                        "recipes"
+                    ],
+                    "query": [
+                        {
+                            "key": "difficulty",
+                            "value": "easy",
+                            "description": "Filter by difficulty (easy, medium, hard)"
+                        }
+                    ]
+                },
+                "description": "Get all recipes filtered by difficulty level."
+            },
+            "response": []
+        },
+        {
+            "name": "Get All Recipes - Search by Name",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "{{base_url}}/api/recipes?search=chocolate",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "api",
+                        "recipes"
+                    ],
+                    "query": [
+                        {
+                            "key": "search",
+                            "value": "chocolate",
+                            "description": "Search recipes by name (case-insensitive)"
+                        }
+                    ]
+                },
+                "description": "Search recipes by name using a keyword."
+            },
+            "response": []
+        },
+        {
+            "name": "Get Recipe by ID",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "{{base_url}}/api/recipes/:id",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "api",
+                        "recipes",
+                        ":id"
+                    ],
+                    "variable": [
+                        {
+                            "key": "id",
+                            "value": "6571234567890abcdef12345",
+                            "description": "Recipe ID (MongoDB ObjectId)"
+                        }
+                    ]
+                },
+                "description": "Retrieve a single recipe by its unique ID."
+            },
+            "response": [
+                {
+                    "name": "Success Response",
+                    "originalRequest": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/api/recipes/6571234567890abcdef12345",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "recipes",
+                                "6571234567890abcdef12345"
+                            ]
+                        }
+                    },
+                    "status": "OK",
+                    "code": 200,
+                    "_postman_previewlanguage": "json",
+                    "header": [],
+                    "body": "{\n  \"success\": true,\n  \"data\": {\n    \"_id\": \"6571234567890abcdef12345\",\n    \"name\": \"Chocolate Chip Cookies\",\n    \"ingredients\": [...],\n    \"instructions\": \"...\",\n    \"prepTime\": 15,\n    \"cookTime\": 12,\n    \"servings\": 24,\n    \"category\": \"dessert\",\n    \"difficulty\": \"easy\",\n    \"createdAt\": \"2024-12-05T06:30:00.000Z\",\n    \"updatedAt\": \"2024-12-05T06:30:00.000Z\"\n  }\n}"
+                },
+                {
+                    "name": "Not Found Response",
+                    "originalRequest": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/api/recipes/invalid_id",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "recipes",
+                                "invalid_id"
+                            ]
+                        }
+                    },
+                    "status": "Not Found",
+                    "code": 404,
+                    "_postman_previewlanguage": "json",
+                    "header": [],
+                    "body": "{\n  \"success\": false,\n  \"message\": \"Recipe not found with id: invalid_id\"\n}"
+                }
+            ]
+        },
+        {
+            "name": "Update Recipe",
+            "request": {
+                "method": "PUT",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"name\": \"Best Chocolate Chip Cookies\",\n  \"servings\": 30,\n  \"difficulty\": \"medium\",\n  \"prepTime\": 20\n}"
+                },
+                "url": {
+                    "raw": "{{base_url}}/api/recipes/:id",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "api",
+                        "recipes",
+                        ":id"
+                    ],
+                    "variable": [
+                        {
+                            "key": "id",
+                            "value": "6571234567890abcdef12345",
+                            "description": "Recipe ID to update"
+                        }
+                    ]
+                },
+                "description": "Update an existing recipe by ID. You can update any or all fields."
+            },
+            "response": [
+                {
+                    "name": "Success Response",
+                    "originalRequest": {
+                        "method": "PUT",
+                        "header": [],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"servings\": 30,\n  \"difficulty\": \"medium\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/recipes/6571234567890abcdef12345",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "recipes",
+                                "6571234567890abcdef12345"
+                            ]
+                        }
+                    },
+                    "status": "OK",
+                    "code": 200,
+                    "_postman_previewlanguage": "json",
+                    "header": [],
+                    "body": "{\n  \"success\": true,\n  \"message\": \"Recipe updated successfully\",\n  \"data\": {\n    \"_id\": \"6571234567890abcdef12345\",\n    \"name\": \"Chocolate Chip Cookies\",\n    \"servings\": 30,\n    \"difficulty\": \"medium\",\n    \"updatedAt\": \"2024-12-05T07:00:00.000Z\"\n  }\n}"
+                }
+            ]
+        },
+        {
+            "name": "Delete Recipe",
+            "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                    "raw": "{{base_url}}/api/recipes/:id",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "api",
+                        "recipes",
+                        ":id"
+                    ],
+                    "variable": [
+                        {
+                            "key": "id",
+                            "value": "6571234567890abcdef12345",
+                            "description": "Recipe ID to delete"
+                        }
+                    ]
+                },
+                "description": "Delete a recipe by its ID. This action is permanent."
+            },
+            "response": [
+                {
+                    "name": "Success Response",
+                    "originalRequest": {
+                        "method": "DELETE",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/api/recipes/6571234567890abcdef12345",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "recipes",
+                                "6571234567890abcdef12345"
+                            ]
+                        }
+                    },
+                    "status": "OK",
+                    "code": 200,
+                    "_postman_previewlanguage": "json",
+                    "header": [],
+                    "body": "{\n  \"success\": true,\n  \"message\": \"Recipe deleted successfully\",\n  \"data\": {}\n}"
+                }
+            ]
+        }
+    ],
+    "variable": [
+        {
+            "key": "base_url",
+            "value": "http://localhost:5000",
+            "type": "string"
+        }
+    ]
+}
